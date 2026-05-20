@@ -1,0 +1,49 @@
+<style>
+textarea{
+    width: 300px;
+    height: 100px;
+}
+div{
+    margin-left: 450px;
+    margin-top: 200px;
+
+}
+</style>
+<div>
+<label for="">Message:</label><br>
+<textarea name="" id="description"></textarea>
+<span id="count"></span>
+</div>
+
+<script>
+let description= document.getElementById("description")
+let charCount =document.getElementById("count")
+
+let maxLength=200
+let warningLength=10
+
+
+let arr=["keyup", "change", "keydown", "focus", "blur"].forEach(function (e) {
+    description.addEventListener(e, descriptionCounter);
+});
+
+function descriptionCounter(e) {
+    let count = description.value.length;
+    charCount.innerText=`${maxLength-count}/${maxLength}`
+
+if (count > maxLength){
+    description.value=description.value.substring(0,maxLength)
+    count--
+}
+if(count > warningLength){
+    charCount.innerText=`${maxLength-count}/${maxLength}`
+}
+if(maxLength==0){
+    alert("l")
+}
+}
+
+
+descriptionCounter()
+
+</script>

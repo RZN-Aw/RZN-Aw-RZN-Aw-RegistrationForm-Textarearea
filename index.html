@@ -1,0 +1,93 @@
+<style>
+    div {
+        margin-left: 41%;
+        margin-top: 15%;
+    }
+
+    .nameError,
+    .emailError,
+    .passwordError {
+        color: red;
+        display: none;
+    }
+</style>
+<link rel="stylesheet" href="style.css">
+<div>
+    <h1>Registration Form</h1>
+    <form action="">
+        <table>
+            <tr>
+                <td><input id="name" type="text" placeholder="Enter Your Name"></td>
+                <td><span class="nameError">Name must contains only Letter</span></td>
+            </tr>
+            <tr>
+                <td><input id="email" type="text" placeholder="Enter Your Email"></td>
+                <td><span class="emailError">Please provide valid gmail Address</span></td>
+
+            </tr>
+            <tr>
+                <td><input id="password" required type="password" placeholder="Enter Your passsword"></td>
+                <td><span class="passwordError">enter your password</span></td>
+            </tr>
+            <tr>
+                <td><input type="submit" id="submit"></td>
+            </tr>
+        </table>
+
+
+    </form>
+</div>
+<script>
+
+    let submit = document.getElementById("submit")
+    submit.addEventListener("click", () => {
+        event.preventDefault()
+
+        let nameRegex = /^[a-zA-Z]+$/
+        let emailRegex = /^[a-zA-Z0-9]+@gmail\.com$/
+        let passwordRegex = /^[a-zA-Z0-9]{7}/
+        let shortpassword=/^[a-zA-Z0-9]{1}/
+          
+
+        let name = document.getElementById("name")
+        let email = document.getElementById("email")
+        let password = document.getElementById("password")
+        let validate = true
+
+        if(shortpassword.test(password.value)==true){
+            document.querySelector(".passwordError").textContent="your password is too short"
+
+        }
+        if (nameRegex.test(name.value) == false) {
+            document.querySelector(".nameError").style.display = "inline"
+validate=false
+        }
+        else {
+            document.querySelector(".nameError").style.display = "none"
+
+        }
+        if (emailRegex.test(email.value) == false) {
+            document.querySelector(".emailError").style.display = "inline"
+validate=false
+
+        }
+        else {
+            document.querySelector(".emailError").style.display = "none"
+        }
+        if (passwordRegex.test(password.value) == false) {
+           
+            document.querySelector(".passwordError").style.display = "inline"
+validate=false
+        
+        }
+        else {
+            document.querySelector(".passwordError").style.display = "none"
+        }
+if(validate==true){
+    alert("form submitted successfully")
+}
+
+    })
+</script>
+
+<a style="margin-left: 600px ;" href="textarea.html">text area page</a>
